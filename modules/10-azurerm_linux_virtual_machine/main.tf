@@ -9,6 +9,10 @@ resource "azurerm_linux_virtual_machine" "LinxVM" {
   disable_password_authentication = false
   network_interface_ids = [var.nic_ID[each.value.network_interface_ids]]
 
+  custom_data = base64encode(
+      file("${path.module}/install-nginx.yaml")
+  )
+
   os_disk {
     caching              = "ReadWrite"
     storage_account_type = "Standard_LRS"

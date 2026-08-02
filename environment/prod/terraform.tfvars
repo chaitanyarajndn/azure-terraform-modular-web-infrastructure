@@ -53,19 +53,6 @@ nsg_map = {
 
 
 nsr_map = {
-  nsra = {
-    name                        = "AllowSSH"
-    priority                    = 100
-    direction                   = "Inbound"
-    access                      = "Allow"
-    protocol                    = "Tcp"
-    source_port_range           = "*"
-    destination_port_range      = "22"
-    source_address_prefix       = "*"
-    destination_address_prefix  = "*"
-    resource_group_name         = "rg-web"
-    network_security_group_name = "nsg-web"
-  }
 
   nsrb = {
     name                        = "AllowHTTP"
