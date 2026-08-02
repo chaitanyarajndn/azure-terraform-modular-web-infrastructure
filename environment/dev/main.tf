@@ -79,6 +79,8 @@ module "virtual_machines" {
   source = "../../modules/10-azurerm_linux_virtual_machine"
   linxvm = var.linxvm_map
   nic_ID = module.network_interface.network_interface_ID
+  key_vault_name = "kv-web-security"
+  key_vault_rg   = "rg-security"
 }
 
 

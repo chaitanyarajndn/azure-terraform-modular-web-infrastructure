@@ -126,8 +126,6 @@ linxvm_map = {
     resource_group_name   = "rg-web"
     location              = "central india"
     size                  = "Standard_D2s_v3"
-    admin_username        = "adminuser"
-    admin_password        = "Xolouser@8674"
     network_interface_ids = "web1nic"
   }
 
@@ -136,8 +134,6 @@ linxvm_map = {
     resource_group_name   = "rg-web"
     location              = "central india"
     size                  = "Standard_D2s_v3"
-    admin_username        = "adminuser"
-    admin_password        = "Xolouser@8674"
     network_interface_ids = "web2nic"
   }
 
@@ -198,26 +194,6 @@ nibkasc_map = {
     network_interface_ids = "web2nic"
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
