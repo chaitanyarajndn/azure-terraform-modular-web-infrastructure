@@ -137,4 +137,4 @@ write_files:
 # Execute commands after package installation
 runcmd:
   - systemctl enable nginx
-  - systemctl start nginx
+  - systemctl restart nginx

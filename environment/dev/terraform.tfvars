@@ -113,7 +113,7 @@ nic_map = {
     location                      = "central india"
     resource_group_name           = "rg-web"
     ipname                        = "default-confweb2"
-    subnet_id                     = "web1sbnet"
+    subnet_id                     = "web2sbnet"
     private_ip_address_allocation = "Dynamic"
   }
 }
@@ -157,7 +157,6 @@ bpool_map = {
   backendpool = {
     name            = "LinxBackendPool"
   }
-
 }
 
 
@@ -185,11 +184,11 @@ lbrule_map = {
 
 
 nibkasc_map = {
-  nicbkpoolasc = {
+  nicbkpassc1 = {
     ip_conf_name    = "default-confweb1"
     network_interface_ids = "web1nic"
   }
-  nibkasc2 = {
+  nicbkpassc2 = {
     ip_conf_name    = "default-confweb2"
     network_interface_ids = "web2nic"
   }

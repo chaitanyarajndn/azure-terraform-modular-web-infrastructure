@@ -1,0 +1,103 @@
+image:
+  name: hashicorp/terraform:1.15.6
+  entrypoint: [""]
+
+stages:
+  - validate
+  - security
+  - plan
+  - deploy
+
+variables:
+  TF_ROOT: "environment/dev"
+  TF_IN_AUTOMATION: "true"
+
+# ----------------------------------------------------
+# Terraform Validate
+# ----------------------------------------------------
+terraform_validate:
+  stage: validate
+
+  before_script:
+    - cd $TF_ROOT
+
+  script:
+    - terraform init -input=false
+    - terraform validate
+
+# ----------------------------------------------------
+# TFLint Scan
+# ----------------------------------------------------
+tflint_scan:
+  stage: security
+
+  image:
+    name: ghcr.io/terraform-linters/tflint:v0.64.0
+    entrypoint: [""]
+
+  script:
+    - tflint --init
+    - tflint --recursive --format json > tflint_report.json
+
+  allow_failure: true
+
+  artifacts:
+    when: always
+    paths:
+      - tflint_report.json
+
+# ----------------------------------------------------
+# Checkov Scan
+# ----------------------------------------------------
+checkov_scan:
+  stage: security
+
+  image:
+    name: bridgecrew/checkov:3.3.8
+    entrypoint: [""]
+
+  script:
+    - checkov -d . --output json > checkov_report.json || true
+
+  allow_failure: true
+
+  artifacts:
+    when: always
+    paths:
+      - checkov_report.json
+
+# ----------------------------------------------------
+# Terraform Plan
+# ----------------------------------------------------
+terraform_plan:
+  stage: plan
+
+  before_script:
+    - cd $TF_ROOT
+
+  script:
+    - terraform init -input=false
+    - terraform plan -input=false -out=tfplan.binary
+
+  artifacts:
+    when: always
+    paths:
+      - $TF_ROOT/tfplan.binary
+
+# ----------------------------------------------------
+# Terraform Apply
+# ----------------------------------------------------
+terraform_apply:
+  stage: deploy
+
+  dependencies:
+    - terraform_plan
+
+  before_script:
+    - cd $TF_ROOT
+
+  script:
+    - terraform init -input=false
+    - terraform apply -input=false -auto-approve tfplan.binary
+
+  when: manual
